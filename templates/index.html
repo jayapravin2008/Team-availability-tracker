@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Availability Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="dashboard-header">
+      <div class="header-text">
+        <p class="eyebrow">Team Dashboard</p>
+        <h1>Team Availability Tracker</h1>
+        <p class="subtitle">Toggle availability for each team member. Changes save directly to the database.</p>
+      </div>
+
+      <section class="summary-card" aria-label="Availability summary">
+        <div class="summary-main">
+          <span class="summary-dot" aria-hidden="true"></span>
+          <div>
+            <p class="summary-label">Available Now</p>
+            <p class="summary-count" id="summary-text">
+              <strong id="available-count">0</strong> of <strong id="total-count">0</strong> members available
+            </p>
+          </div>
+        </div>
+        <div class="summary-bar" aria-hidden="true">
+          <div class="summary-bar-fill" id="summary-bar-fill" style="width: 0%;"></div>
+        </div>
+      </section>
+    </header>
+
+    <div id="error-banner" class="error-banner" role="alert" aria-live="assertive" hidden>
+      <div class="error-content">
+        <span class="error-icon" aria-hidden="true">!</span>
+        <span id="error-message">Unable to update availability.</span>
+      </div>
+      <button type="button" id="dismiss-error" class="error-dismiss" aria-label="Dismiss error">
+        &times;
+      </button>
+    </div>
+
+    <main>
+      <div id="loading-state" class="status-panel">
+        Loading team members...
+      </div>
+
+      <div id="empty-state" class="status-panel" hidden>
+        <p>No team members could be loaded.</p>
+        <button type="button" id="retry-load" class="retry-button">Retry</button>
+      </div>
+
+      <section id="members-grid" class="members-grid" aria-label="Team members" hidden></section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
